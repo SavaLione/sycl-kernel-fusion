@@ -36,7 +36,8 @@ void default_args_pointwise(benchmark::internal::Benchmark *b)
      ->Args({1000000})
      ->Args({10000000})
      ->Args({20000000})
-     ->Unit(benchmark::kMillisecond);
+     ->Unit(benchmark::kMillisecond)
+     ->UseRealTime();
     // clang-format on
 }
 
@@ -46,7 +47,8 @@ void default_args_pipeline(benchmark::internal::Benchmark *b)
     b->ArgsProduct({
         {10000, 100000, 1000000, 10000000, 20000000}, // N: Point cloud sizes
         {2, 3, 4, 5}                                  // K: Pipeline depths
-    })->Unit(benchmark::kMillisecond);
+    })->Unit(benchmark::kMillisecond)
+      ->UseRealTime();
     // clang-format on
 }
 
